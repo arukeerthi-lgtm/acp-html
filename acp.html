@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            // Validate name
+            if (name == "") {
+                alert("Name cannot be empty");
+                return false;
+            }
+            // Validate age
+            if (age == "" || isNaN(age)) {
+                alert("Please enter a valid age");
+                return false;
+            }
+            // Check age condition
+            if (age < 18) {
+                alert("You are not eligible to login");
+                return false;
+            }
+            alert("Login Successful");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Login Form</h2>
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="number" id="age" placeholder="Enter Age">
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>
